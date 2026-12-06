@@ -1,44 +1,28 @@
 # sabiqm7.github.io
 
-Research portfolio of Sabiq Muhtadi. Plain HTML, CSS and JavaScript: no build step, no Jekyll theme.
+Source for my research portfolio, live at **[sabiqm7.github.io](https://sabiqm7.github.io)**.
 
-## Files
+I'm a PhD candidate in Biomedical Engineering at UNC Chapel Hill and NC State University, working in the Gallippi Ultrasound Laboratory. My research develops ultrasound elastography methods that measure the mechanical properties of soft tissue and how they change with direction, combining acoustic radiation force imaging, finite-element modeling and deep learning, with applications in breast cancer, kidney injury and skeletal muscle.
 
-| Path | What it is |
+## What's here
+
+| Path | Contents |
 |---|---|
-| `index.html` | Home page: research summary, techniques, publications, expertise, experience, contact |
-| `giani.html`, `deep-dopio.html`, `tilted-arf.html`, `breast-ultrasound.html` | One page per project |
-| `assets/js/pubs.js` | Every publication, patent and presentation, as a list of entries |
-| `assets/js/anim.js` | The hero tissue animation and the four technique animations |
-| `assets/css/site.css`, `assets/css/pages.css` | Styles (colours and fonts are at the top of `site.css`) |
-| `assets/img/` | Headshot |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| `index.html` | Research overview, techniques, publications, education and experience |
+| `giani.html` | Growing Indenter Anisotropy Imaging (GIAnI) |
+| `deep-dopio.html` | Deep learning for double-profile intersection ultrasound (Deep-DoPIo) |
+| `tilted-arf.html` | Tilted-push elastography with VisR and DoPIo |
+| `breast-ultrasound.html` | Multimodal breast ultrasound with B-mode and Nakagami imaging |
+| `assets/js/anim.js` | The interactive B-mode push animation and the technique animations |
+| `assets/js/pubs.js` | Publications, patents and presentations |
+| `assets/css/` | Styles |
 
-## Publish on GitHub Pages
+The site is plain HTML, CSS and JavaScript, with no build step or framework.
 
-1. In the `sabiqm7/sabiqm7.github.io` repository, delete the old files (`README.md`, `_config.yml` and anything else from the orderedlist theme).
-2. Upload everything in this folder to the root of the repository, keeping the folder structure, including `.nojekyll`.
-   On github.com: **Add file › Upload files**, drag the contents of this folder in, and commit.
-   With git: copy the contents into your local clone, then `git add -A && git commit -m "New portfolio site" && git push`.
-3. In **Settings › Pages**, set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. The site appears at https://sabiqm7.github.io/ within a minute or two.
+The animations are schematic illustrations of how each method works, not measured data. For results, see the linked papers or my [Google Scholar](https://scholar.google.com/citations?hl=en&user=GOGKF0QAAAAJ&view_op=list_works&sortby=pubdate) profile.
 
-## Common edits
+## Contact
 
-**Add a paper or talk.** Open `assets/js/pubs.js`, copy an existing entry in the right section and edit it.
-`project` links the entry to a project page (`giani`, `dopio`, `tilt` or `breast`); leave it out for other work.
-
-**A manuscript gets accepted.** Manuscripts under review are kept, hidden, in a comment block in `pubs.js`. Move the entry out of the comment, change `type: 'review'` to `type: 'journal'`, and add `venue`, `details` and a DOI link.
-You may also want to add a tag for it in the matching row of `index.html` and in the project page's tags.
-
-**Change a number or sentence.** Text lives directly in the HTML files.
-
-**Add a figure to a project page.** Put a `.webp`, `.png` or `.jpg` in `assets/img/` and add
-`<figure><img src="assets/img/NAME.webp" alt="what it shows"><figcaption>Caption.</figcaption></figure>` inside a section.
-The figures cropped from your talks for version 1 are in the `site-unused-figures` folder next to this one.
-
-## Notes
-
-- The animations are schematic illustrations of each method, not measured data.
-- Publisher PDFs are linked by DOI, not hosted. Open-access papers (IEEE OJ-UFFC, CMMM) can be linked directly if you prefer.
-- Preview locally with `python -m http.server` in this folder, then open http://localhost:8000.
+- smuhtadi0007@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/sabiq-muhtadi-04421a104)
+- [ORCID](https://orcid.org/0000-0003-0497-0808)
