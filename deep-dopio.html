@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep-DoPIo | Sabiq Muhtadi</title>
+<meta name="description" content="Deep-DoPIo: transformer networks that estimate shear modulus along the axis of an acoustic radiation force push, from double-profile intersection ultrasound displacements.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181d'/%3E%3Cpath d='M9 6h14l-5 11 5 9H9l5-9z' fill='%23b0226a' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Sabiq Muhtadi</a>
+  <nav class="nav scroll" aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#techniques" aria-current="page">Techniques</a><a href="index.html#publications">Publications</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<section class="phead"><div class="wrap">
+  <p class="crumb"><a href="index.html#techniques">All techniques</a></p>
+  <h1>Deep-DoPIo</h1>
+  <p class="full">Deep learning for double-profile intersection ultrasound</p>
+  <div class="phero">
+    <div>
+      <div class="anim" data-anim="dopio" role="img" aria-label="Animation: one ARF push tracked with narrow and wide receive configurations gives two displacement profiles; a transformer reads both and predicts shear modulus, forming an image in which the stiffer inclusion has higher shear modulus."><button class="replay" type="button" aria-label="Replay animation" title="Replay">↻</button></div>
+      <p class="small" style="margin-top:10px">Schematic of the method, not measured data.</p>
+    </div>
+    <div>
+      <p class="result">Deep-DoPIo estimates shear modulus directly along the axis of an acoustic radiation force push, without relying on shear waves that travel away from it.</p>
+      <p>Transformer networks learn the relationship between displacement profiles induced by acoustic radiation force and shear modulus.</p>
+      <ul class="ladder" aria-label="Validated in simulation, phantoms, ex vivo tissue and animals"><li class="on">Simulation</li><li class="on">Phantom</li><li class="on">Ex vivo</li><li class="on">Animal</li><li>Human</li></ul>
+      <div class="tags"><span class="tag out">IEEE Trans. Ultrasonics 2026</span><span class="tag">IUS 2025, UITC 2026, BMES 2026</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>The problem</h2>
+  <p>Shear wave elasticity imaging (SWEI), the clinical standard, estimates tissue stiffness from shear waves traveling away from an acoustic radiation force push. Tissue boundaries, heterogeneity and physiological motion distort those waves.</p>
+  <p>Double-profile intersection (DoPIo) ultrasound, developed in our lab, instead measures stiffness along the axis of the push. It tracks a single push using two receive configurations, one narrow and one wide. The two configurations capture the resulting tissue motion differently, producing displacement–time profiles that intersect during tissue recovery. The intersection time is converted to shear modulus using an empirical model. However, this approach becomes less accurate in stiffer tissues, where the profiles intersect earlier and their intersection becomes more difficult to resolve.</p>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>How it works</h2>
+  <p>Rather than relying on a single intersection time, Deep-DoPIo uses the full displacement–time profiles obtained from the narrow and wide receive configurations to predict shear modulus directly.</p>
+  <p>I evaluated four neural network architectures: a feed-forward neural network, a one-dimensional convolutional neural network, an encoder transformer and a one-dimensional vision transformer. The networks are initially trained on simulated tissue displacements and are then adapted to real data using phantom measurements.</p>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>Papers and talks</h2>
+  <div data-pubs="dopio"></div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>Collaborators</h2>
+  <p class="people">DoPIo was developed in the Gallippi lab by Keita A. Yokoyama, Md Murad Hossain and Caterina M. Gallippi. Phantom dataset with Ishaan Tripathi and Matthew Somerville. Kidney study with Keita A. Yokoyama, Timothy C. Nichols, Elizabeth P. Merricks, Rani S. Sellers and Gabriella de la Cruz. Advised by <a href="https://bme.unc.edu/bme-person/caterina-gallippi/" rel="noopener">Caterina M. Gallippi</a>. Supported by NIH awards R01CA281150 and R01DK107740.</p>
+  <p class="small">Other techniques: <a href="giani.html">GIAnI</a>, <a href="tilted-arf.html">tilted-push elastography</a>, <a href="breast-ultrasound.html">multimodal breast ultrasound</a></p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 Sabiq Muhtadi</span><a href="index.html">Home</a></div></footer>
+<script src="assets/js/pubs.js"></script>
+<script src="assets/js/anim.js"></script>
+</body>
+</html>

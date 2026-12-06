@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIAnI | Sabiq Muhtadi</title>
+<meta name="description" content="Growing Indenter Anisotropy Imaging (GIAnI): rotation-free 2D ultrasound imaging of shear elastic anisotropy, applied to skeletal muscle and breast masses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181d'/%3E%3Cpath d='M9 6h14l-5 11 5 9H9l5-9z' fill='%23b0226a' opacity='.9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Sabiq Muhtadi</a>
+  <nav class="nav scroll" aria-label="Site"><a href="index.html#research">Research</a><a href="index.html#techniques" aria-current="page">Techniques</a><a href="index.html#publications">Publications</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<section class="phead"><div class="wrap">
+  <p class="crumb"><a href="index.html#techniques">All techniques</a></p>
+  <h1>GIAnI</h1>
+  <p class="full">Growing Indenter Anisotropy Imaging</p>
+  <div class="phero">
+    <div>
+      <div class="anim" data-anim="giani" role="img" aria-label="Animation: a narrow and a wide ARF push at one location in a phantom produce displacement profiles that differ; the sum of absolute differences, computed at every location, forms a SAD image in which the less anisotropic inclusion has lower SAD."><button class="replay" type="button" aria-label="Replay animation" title="Replay">↻</button></div>
+      <p class="small" style="margin-top:10px">Schematic of the method, not measured data.</p>
+    </div>
+    <div>
+      <p class="result">GIAnI images shear elastic anisotropy, how a tissue’s shear stiffness differs along versus across its fibers, in two dimensions and from a single probe orientation.</p>
+      <p>It is the core of my PhD dissertation. I developed and validated the technique through finite-element simulations, phantom experiments and ex vivo tissue studies, before applying it to two human studies: imaging contracting skeletal muscle and characterizing suspicious breast masses.</p>
+      <ul class="ladder" aria-label="Validated in simulation, phantoms, ex vivo tissue and humans"><li class="on">Simulation</li><li class="on">Phantom</li><li class="on">Ex vivo</li><li>Animal</li><li class="on">Human</li></ul>
+      <div class="tags"><span class="tag pat">Patent pending</span><span class="tag">IUS 2025 and 2026</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>The problem</h2>
+  <p>Soft tissues such as skeletal muscle, kidney and breast contain directionally organized structures, such as muscle fibers, kidney nephrons and collagen, that give rise to direction-dependent mechanical properties. These tissues can be modeled locally as transversely isotropic materials, with two shear moduli, μ<sub>L</sub> and μ<sub>T</sub>. Their ratio, μ<sub>L</sub>/μ<sub>T</sub>, describes shear elastic anisotropy, which can change with function and disease state.</p>
+  <p>Established ultrasound methods measure shear anisotropy by imaging at several probe orientations relative to the tissue fibers. That requires probe rotation and repeated acquisitions, yields a local estimate rather than an image, and is hard to do during a functional task such as a muscle contraction.</p>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="how">
+    <div>
+      <p>GIAnI applies two acoustic radiation force (ARF) excitations at each imaging location, one narrow and one wide. The two pushes engage the tissue’s directional stiffness differently, causing their peak-normalized displacement–time profiles to diverge as shear anisotropy increases.</p>
+      <p>The sum of absolute differences (SAD) between these profiles serves as a surrogate measure of shear elastic anisotropy. Computing SAD at each imaging location produces a two-dimensional anisotropy image from a single probe orientation, without requiring probe rotation.</p>
+    </div>
+    <div>
+      <div class="anim" id="g-sad" data-anim="gianiSad" data-chi="2" role="img" aria-label="Interactive plot: displacement profiles from the narrow and wide ARF pushes, and the SAD between them, for the shear anisotropy chosen with the slider."></div>
+      <label class="control"><span>Shear anisotropy (μ<sub>L</sub>/μ<sub>T</sub>)</span><input type="range" id="chi" min="1" max="3" step="0.25" value="2"><output for="chi" id="chi-out">2.00</output></label>
+      <p class="small">Schematic. Drag the slider: as anisotropy increases, the profiles separate and SAD grows.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>Papers, talks and patents</h2>
+  <div data-pubs="giani"></div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <h2>Collaborators</h2>
+  <p class="people">J. Aidan Armstrong, Matthew Somerville, Yujin Kwon and Jason R. Franz (muscle study); Anna V. Phillips, Gabriela Torres, Maggie Nedbalek and Cherie Kuzmiak (breast study). Advised by <a href="https://bme.unc.edu/bme-person/caterina-gallippi/" rel="noopener">Caterina M. Gallippi</a>. Supported by NIH awards R01CA281150 and R01DK107740.</p>
+  <p class="small">Other techniques: <a href="deep-dopio.html">Deep-DoPIo</a>, <a href="tilted-arf.html">tilted-push elastography</a>, <a href="breast-ultrasound.html">multimodal breast ultrasound</a></p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 Sabiq Muhtadi</span><a href="index.html">Home</a></div></footer>
+<script src="assets/js/pubs.js"></script>
+<script src="assets/js/anim.js"></script>
+<script>
+{
+  const s = document.getElementById('chi'), o = document.getElementById('chi-out'), a = document.getElementById('g-sad');
+  s.addEventListener('input', () => { a.dataset.chi = s.value; o.textContent = (+s.value).toFixed(2); window.redrawAnim && window.redrawAnim(a); });
+}
+</script>
+</body>
+</html>
