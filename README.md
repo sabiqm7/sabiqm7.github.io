@@ -1,4 +1,0 @@
-# Graduate Research Assistant
-
-### Education
-
