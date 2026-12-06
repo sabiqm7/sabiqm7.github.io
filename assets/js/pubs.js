@@ -32,7 +32,7 @@ const PUBS = [
   { type: 'journal', year: 2022, project: 'breast', authors: ['A. Chowdhury', 'R. R. Razzaque', 'S. Muhtadi', 'A. Shafiullah', 'E. U. I. Abir', 'B. S. Garra', 'S. K. Alam'],
     title: 'Ultrasound classification of breast masses using a comprehensive Nakagami imaging and machine learning framework',
     venue: 'Ultrasonics', details: 'vol. 124, 106744',
-    links: [['DOI', 'https://doi.org/10.1016/j.ultras.2022.106744'], ['arXiv', 'https://arxiv.org/abs/2106.07048']] },
+    links: [['DOI', 'https://doi.org/10.1016/j.ultras.2022.106744']] },
   { type: 'journal', year: 2022, project: 'breast', authors: ['S. Muhtadi'],
     title: 'Breast tumor classification using intratumoral quantitative ultrasound descriptors',
     venue: 'Computational and Mathematical Methods in Medicine', details: 'vol. 2022, 1633858', open: true,
@@ -56,8 +56,8 @@ const PUBS = [
   { type: 'patent', year: 2026, project: 'tilt', authors: ['C. M. Gallippi', 'S. Muhtadi'],
     title: 'Methods, systems, and computer readable media for applying acoustic radiation force to non-destructively characterize materials based on longitudinal elasticity metrics',
     venue: 'International application WO2026049846A1', details: 'published 5 March 2026; University of North Carolina at Chapel Hill',
-    links: [['Google Patents', 'https://patents.google.com/patent/WO2026049846A1/en'], ['WIPO', 'https://patentscope.wipo.int/search/en/detail.jsf?docId=WO2026049846&_cid=P21-MXASUR-28692-1']] },
-  { type: 'patent', year: 2026, project: 'giani', pending: true, authors: [],
+    links: [['Google Patents', 'https://patents.google.com/patent/WO2026049846A1/en']] },
+  { type: 'patent', year: 2026, project: 'giani', pending: true, authors: ['C. M. Gallippi', 'S. Muhtadi'],
     title: 'Growing Indenter Anisotropy Imaging (GIAnI)', venue: 'Patent application pending', links: [] },
 
   /* ---------- talks ---------- */
@@ -69,7 +69,7 @@ const PUBS = [
     venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Raleigh, NC, USA', links: [] },
   { type: 'talk', year: 2026, project: 'dopio', authors: ['S. Muhtadi', 'K. A. Yokoyama', 'T. C. Nichols', 'E. P. Merricks', 'R. S. Sellers', 'G. de la Cruz', 'C. M. Gallippi'],
     title: 'Deep-DoPIo outperforms conventional DoPIo for detection of renal inflammation and fibrosis in an in vivo porcine ischemia-reperfusion injury model',
-    venue: 'Ultrasonic Imaging and Tissue Characterization Symposium (UITC)', details: 'Maryland, USA', links: [] },
+    venue: 'Ultrasonic Imaging and Tissue Characterization Symposium (UITC)', details: 'Maryland, USA', links: [['Abstracts (PDF)', 'https://uitc-symposium.org/pdf/2026_abstracts.pdf']] },
   { type: 'talk', year: 2025, project: 'giani', authors: ['S. Muhtadi', 'C. M. Gallippi'],
     title: 'Growing Indenter Anisotropy Imaging (GIAnI): rotation-free 2D imaging of mechanical anisotropy using a linear array',
     venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Utrecht, Netherlands', links: [] },
@@ -78,7 +78,7 @@ const PUBS = [
     venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Utrecht, Netherlands', links: [] },
   { type: 'talk', year: 2025, authors: ['S. Moon', 'X. Xue', 'V. Ganesh', 'A. Akbari', 'S. Muhtadi', 'S. D. Qazi', 'K. Yokoyama', 'Y. Zhu', 'C. M. Gallippi', 'N. Sharma', 'X. Jiang'],
     title: 'Ultrasound-compatible sEMG electrode enabling simultaneous ARFI acquisition',
-    venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Utrecht, Netherlands', links: [] },
+    venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Utrecht, Netherlands', links: [['DOI', 'https://doi.org/10.1109/IUS62464.2025.11201829']] },
   { type: 'talk', year: 2024, project: 'tilt', authors: ['S. Muhtadi', 'K. A. Yokoyama', 'C. M. Gallippi'],
     title: 'DoPIo push and track beam focal configurations for differentiating shear elastic anisotropy in transversely isotropic tissue',
     venue: 'IEEE UFFC Joint Symposium (UFFC-JS)', details: 'Taipei, Taiwan', links: [] },
@@ -91,14 +91,14 @@ const PUBS = [
     links: [['DOI', 'https://doi.org/10.1109/IUS51837.2023.10306634']] },
   { type: 'talk', year: 2023, project: 'dopio', authors: ['K. A. Yokoyama', 'S. Muhtadi', 'C. M. Gallippi'],
     title: 'Bessel function-apodized beams improve axial range for pointwise shear elasticity estimation with double-profile intersection (DoPIo) elastography',
-    venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Montreal, Canada', links: [] },
+    venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Montreal, Canada', links: [['DOI', 'https://doi.org/10.1109/IUS51837.2023.10306579']] },
   { type: 'talk', year: 2022, project: 'breast', authors: ['S. Muhtadi', 'S. T. Haque', 'C. M. Gallippi'],
     title: 'Combined B-mode and Nakagami images for improved discrimination of breast masses using deep learning',
     venue: 'IEEE International Ultrasonics Symposium (IUS)', details: 'Venice, Italy',
     links: [['DOI', 'https://doi.org/10.1109/IUS54386.2022.9957624']] },
   { type: 'talk', year: 2021, authors: ['S. Muhtadi', 'H. Hamid'],
     title: 'Analysis of GLRLM texture features derived from computed tomography scans for COVID-19 diagnosis',
-    venue: 'IEEE Biomedical Engineering International Conference (BMEiCON)', details: 'Ayutthaya, Thailand', links: [] },
+    venue: 'IEEE Biomedical Engineering International Conference (BMEiCON)', details: 'Ayutthaya, Thailand', links: [['DOI', 'https://doi.org/10.1109/BMEiCON53485.2021.9745204']] },
   { type: 'talk', year: 2021, project: 'breast', award: 'Best Paper Award', authors: ['S. Muhtadi', 'A. Chowdhury', 'R. R. Razzaque', 'A. Shafiullah'],
     title: 'Analyzing the texture of Nakagami parametric images for classification of breast cancer',
     venue: 'IEEE National Biomedical Engineering Conference (NBEC)', details: 'Kuala Lumpur, Malaysia',
@@ -124,7 +124,7 @@ const PUBS = [
 ];
 
 {
-  const GROUPS = [['journal', 'Journal articles'], ['review', 'Under review'], ['patent', 'Patents'], ['talk', 'Oral presentations'], ['poster', 'Posters']];
+  const GROUPS = [['journal', 'Journal articles'], ['talk', 'Oral presentations'], ['poster', 'Posters'], ['patent', 'Patents'], ['review', 'Under review']];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tag = p => p.type === 'review' ? '<span class="tag rev">Under review</span>'
     : p.type === 'patent' ? `<span class="tag pat">${p.pending ? 'Patent pending' : 'Patent published'}</span>`
@@ -142,9 +142,9 @@ const PUBS = [
     const proj = box.dataset.pubs, list = PUBS.filter(p => proj === 'all' || p.project === proj);
     const groups = GROUPS.map(([k, label]) => [k, label, list.filter(p => p.type === k)]).filter(g => g[2].length);
     const chips = proj === 'all' ? `<div class="chips scroll" role="tablist" aria-label="Filter publications">
-      <button role="tab" aria-selected="true" data-f="all">All <span>${list.length}</span></button>
-      ${groups.map(([k, l, a]) => `<button role="tab" aria-selected="false" data-f="${k}">${l} <span>${a.length}</span></button>`).join('')}</div>` : '';
-    box.innerHTML = chips + groups.map(([k, label, a]) => `<section class="pg" data-g="${k}"><h3>${label}</h3><ol class="publist">${a.map(item).join('')}</ol></section>`).join('');
+      ${groups.map(([k, l, a], i) => `<button role="tab" aria-selected="${i === 0}" data-f="${k}">${l} <span>${a.length}</span></button>`).join('')}
+      <button role="tab" aria-selected="false" data-f="all">All <span>${list.length}</span></button></div>` : '';
+    box.innerHTML = chips + groups.map(([k, label, a], i) => `<section class="pg" data-g="${k}"${chips && i > 0 ? ' hidden' : ''}><h3>${label}</h3><ol class="publist">${a.map(item).join('')}</ol></section>`).join('');
     box.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
       box.querySelectorAll('.chips button').forEach(o => o.setAttribute('aria-selected', o === b));
       box.querySelectorAll('.pg').forEach(g => g.hidden = !(b.dataset.f === 'all' || g.dataset.g === b.dataset.f));

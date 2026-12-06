@@ -216,7 +216,7 @@ function pill(x, s, X, Y, a = 'left') {
 }
 
 scenes.giani = {
-  T: 8.6, W: 480, H: 300,
+  T: 8.6, W: 480, H: 322, steps: [0, 1.8, 3.5, 5.2],
   init(el) {
     el._f = fiberSegs(4, 18, 92, 196, 142, 116, 163, 36);
     el._b = toCanvas(76, 60, speckle(76, 60, { seed: 31, bx: 1, fibers: 4, noFib: [38, 30, 14] }));
@@ -268,7 +268,7 @@ scenes.gianiSad = {
 };
 
 scenes.dopio = {
-  T: 9.2, W: 480, H: 330,
+  T: 9.2, W: 480, H: 356, steps: [0, 1.2, 3.4, 5.6],
   init(el) {
     el._b = toCanvas(64, 56, speckle(64, 56, { seed: 12, bx: 1, incl: [32, 33, 11, 1.7] }));
     el._s = paramMap(64, 56, 32, 33, 11, .25, .85, 5, viridis);
@@ -320,7 +320,7 @@ scenes.dopio = {
 };
 
 scenes.tilt = {
-  T: 10, W: 480, H: 300,
+  T: 10, W: 480, H: 300, steps: [0, ...[1, 2, 3, 4, 5, 6, 7, 8].map(k => .4 + k * .72), .4 + 9 * .72 + .3],
   draw(x, t) {
     const ang = [110, 98, 90, 86, 78, 70, 66, 58, 46], step = .72, t0 = .4;
     const k = clamp(Math.floor((t - t0) / step), 0, ang.length - 1), f = ease(seg(t - t0 - k * step, 0, .3));
@@ -368,7 +368,7 @@ scenes.tilt = {
 };
 
 scenes.breast = {
-  T: 8.4, W: 480, H: 300,
+  T: 8.4, W: 480, H: 312, steps: [0, 3.4, 5.4],
   init(el) {
     const n = 120;
     el._b = toCanvas(n, n, speckle(n, n, { seed: 21, bx: 2, bz: 0, lesion: [60, 58, 26, 19] }));
@@ -420,6 +420,7 @@ scenes.breast = {
 };
 
 /* ---------- runner ---------- */
+const SLOW = 1.3; /* playback is 30% slower than scene time */
 const live = [];
 function mount(el) {
   const sc = scenes[el.dataset.anim]; if (!sc) return;
@@ -433,6 +434,20 @@ function mount(el) {
   st.ro = new ResizeObserver(size); st.ro.observe(el);
   const btn = el.querySelector('.replay');
   if (btn) btn.addEventListener('click', () => { st.t0 = performance.now(); if (RM) { st.manual = true; tick(); } });
+  if (!sc.still && sc.steps) {
+    const box = document.createElement('div'); box.className = 'ctrls';
+    box.innerHTML = '<button type="button" class="prev" aria-label="Previous step" title="Previous step">←</button><button type="button" class="next" aria-label="Next step" title="Next step">→</button>';
+    el.appendChild(box);
+    const go = dir => {
+      const S = sc.steps, t = st.t || 0; let i = 0;
+      for (let k = 0; k < S.length; k++) if (S[k] <= t + .05) i = k;
+      const target = dir > 0 ? (i + 1 < S.length ? S[i + 1] : sc.T) : S[Math.max(0, i - 1)];
+      if (RM) { const j = S.indexOf(target), end = j >= 0 && j + 1 < S.length ? S[j + 1] - .02 : sc.T; frame(st, end); st.t = target; return; }
+      st.t0 = performance.now() - target * 1000 * SLOW; frame(st, target); tick();
+    };
+    box.querySelector('.prev').addEventListener('click', () => go(-1));
+    box.querySelector('.next').addEventListener('click', () => go(1));
+  }
   new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !st.vis) st.t0 = performance.now(); st.vis = v; if (v && !RM && !sc.still) tick(); }, { threshold: .2 }).observe(el);
   live.push(st);
 }
@@ -449,7 +464,7 @@ function tick() {
     raf = 0; let any = false;
     for (const st of live) {
       if (st.sc.still || (!st.vis && !st.manual)) continue;
-      let t = (now - st.t0) / 1000;
+      let t = (now - st.t0) / 1000 / SLOW;
       if (t > st.sc.T + st.hold) { if (RM) { st.manual = false; t = st.sc.T; } else { st.t0 = now; t = 0; } }
       frame(st, Math.min(t, st.sc.T)); any = true;
     }
